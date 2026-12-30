@@ -1,0 +1,106 @@
+@font-face{font-family:'SugarSans';font-weight:400;src:url('/static/IBMPlexSansArabic-Regular.ttf') format('truetype')}
+@font-face{font-family:'SugarSans';font-weight:700;src:url('/static/IBMPlexSansArabic-Bold.ttf') format('truetype')}
+
+:root{
+  --ink:#0E1626; --ink2:#5C6880; --line:rgba(14,22,38,.10);
+  --paper:#EEF1F7; --card:#FFFFFF; --blue:#2F5BFF; --blue-soft:#E4EAFF;
+  --amber:#C97A16; --green:#0B8A64; --red:#C8384B;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:'SugarSans',system-ui,-apple-system,Segoe UI,sans-serif;
+  background:var(--paper); color:var(--ink);
+  padding:26px clamp(18px,3vw,48px) 48px;
+  line-height:1.5;
+}
+
+/* top bar */
+.top{display:flex;align-items:center;justify-content:space-between;gap:20px;
+  padding-bottom:22px;border-bottom:1px solid var(--line)}
+.mark{display:flex;align-items:baseline;gap:12px}
+.mark .dot{width:11px;height:11px;border-radius:50%;background:var(--blue);
+  box-shadow:0 0 0 5px var(--blue-soft);align-self:center}
+.mark strong{font-size:22px;letter-spacing:-.02em;font-weight:700}
+.mark .sub{font-size:12.5px;color:var(--ink2);letter-spacing:.02em}
+.lang{display:flex;gap:2px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px}
+.lang button{border:0;background:transparent;font:inherit;font-size:12.5px;color:var(--ink2);
+  padding:7px 15px;border-radius:999px;cursor:pointer}
+.lang button.on{background:var(--ink);color:#fff}
+
+main{display:grid;grid-template-columns:minmax(0,1fr) 396px;gap:clamp(24px,3vw,46px);
+  margin-top:38px;align-items:start}
+h1{font-size:clamp(28px,3.2vw,42px);line-height:1.1;letter-spacing:-.03em;font-weight:700;max-width:15ch}
+.lede{margin-top:14px;color:var(--ink2);font-size:15px;max-width:56ch}
+
+/* questions */
+.qs{margin-top:34px;display:grid;gap:10px}
+.q{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start;
+  background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.qn{font-size:11.5px;letter-spacing:.1em;color:var(--ink2);padding-top:3px;font-variant-numeric:tabular-nums}
+.qb{min-width:0}
+.qb label{display:block;font-size:15px;font-weight:700;letter-spacing:-.01em}
+.hint{color:var(--ink2);font-size:12.5px;margin-top:3px}
+.q input[type=range]{width:100%;margin-top:14px;accent-color:var(--blue)}
+.q output{display:inline-block;margin-top:8px;font-size:13px;font-weight:700;color:var(--blue);
+  background:var(--blue-soft);padding:4px 10px;border-radius:8px;font-variant-numeric:tabular-nums}
+
+.seg{display:flex;gap:6px;margin-top:12px;flex-wrap:nowrap}
+.seg.wrap{flex-wrap:wrap}
+.seg button{border:1px solid var(--line);background:#F7F8FC;color:var(--ink);
+  font:inherit;font-size:13px;padding:8px 14px;border-radius:10px;cursor:pointer;white-space:nowrap}
+.seg button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+/* right rail */
+.rail{position:sticky;top:22px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;
+  padding:26px 24px 22px;box-shadow:0 24px 60px -40px rgba(14,22,38,.5)}
+.cap{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);font-weight:700}
+.big{display:flex;align-items:baseline;gap:2px;margin-top:6px}
+.big span{font-size:66px;font-weight:700;letter-spacing:-.045em;line-height:1;font-variant-numeric:tabular-nums}
+.big i{font-style:normal;font-size:26px;margin-left:4px;color:var(--ink2);font-weight:700}
+.bandline{margin-top:6px}
+.band{display:inline-block;font-size:12.5px;font-weight:700;padding:4px 11px;border-radius:999px;
+  background:var(--blue-soft);color:var(--blue)}
+.band.watch{background:#FBEEDA;color:var(--amber)}
+.band.high{background:#FBE3E7;color:var(--red)}
+
+.ladder{position:relative;margin-top:22px;height:44px}
+.zones{display:grid;grid-template-columns:25fr 25fr 50fr;height:12px;border-radius:999px;overflow:hidden;gap:2px}
+.zones i:nth-child(1){background:#CFE7DC}
+.zones i:nth-child(2){background:#F3E1C4}
+.zones i:nth-child(3){background:#F2CFD4}
+.needle{position:absolute;top:-6px;inset-inline-start:0;width:3px;height:24px;background:var(--ink);
+  border-radius:2px;transition:inset-inline-start .22s ease}
+.ticks{display:flex;justify-content:space-between;margin-top:8px;font-size:10.5px;color:var(--ink2);
+  font-variant-numeric:tabular-nums}
+.note{margin-top:14px;font-size:12.5px;color:var(--ink2)}
+
+.why{margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.why ul{list-style:none;margin-top:10px;display:grid;gap:9px}
+.why li{display:flex;justify-content:space-between;gap:12px;font-size:13.5px}
+.why li b{font-variant-numeric:tabular-nums;color:var(--red);white-space:nowrap}
+.why li b span{unicode-bidi:isolate}
+.why li.empty{color:var(--ink2);display:block}
+
+.facts{margin-top:20px;padding-top:16px;border-top:1px solid var(--line);display:grid;gap:10px}
+.facts div{display:flex;align-items:baseline;gap:10px}
+.facts b{font-size:15px;font-variant-numeric:tabular-nums;min-width:66px}
+.facts span{font-size:12px;color:var(--ink2)}
+.fine{margin-top:14px;font-size:11.5px;color:var(--ink2);line-height:1.45;padding:0 4px}
+
+/* Arabic: a touch more line height, and the rail keeps its shape */
+[dir=rtl] .mark .sub{letter-spacing:0}
+[dir=rtl] body{line-height:1.65}
+[dir=rtl] .qn{letter-spacing:0}
+[dir=rtl] .cap{letter-spacing:.04em}
+[dir=rtl] .facts b{min-width:78px}
+
+@media (max-width:900px){
+  main{grid-template-columns:1fr;gap:26px}
+  .rail{position:static;order:-1}
+  h1{max-width:none;font-size:26px}
+  .big span{font-size:54px}
+  .q{grid-template-columns:34px minmax(0,1fr);padding:14px}
+  .seg{flex-wrap:wrap}
+}

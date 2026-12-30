@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sugar — the diabetes risk in ten answers</title>
+<link rel="stylesheet" href="/static/style.css?v=3">
+</head>
+<body>
+<header class="top">
+  <div class="mark">
+    <span class="dot"></span>
+    <strong>Sugar</strong>
+    <span class="sub" data-i="tagline">the diabetes risk in ten answers</span>
+  </div>
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" id="en" class="on">English</button>
+    <button type="button" id="ar">العربية</button>
+  </div>
+</header>
+
+<main>
+  <section class="left">
+    <h1 data-i="h1">Ten answers, one number.</h1>
+    <p class="lede" data-i="lede">The CDC asked 253,680 American adults these questions. This model learned the pattern between the answers and a later diabetes diagnosis, then scores you against it. No blood test, no lab.</p>
+
+    <div class="qs">
+      <div class="q">
+        <div class="qn">01</div>
+        <div class="qb">
+          <label data-i="q_age">Age band</label>
+          <p class="hint" data-i="h_age">Survey bands, 18 to 80+</p>
+          <input type="range" id="age" min="1" max="13" step="1" value="8">
+          <output id="ageOut">45 to 49</output>
+        </div>
+      </div>
+
+      <div class="q">
+        <div class="qn">02</div>
+        <div class="qb">
+          <label data-i="q_sex">Sex</label>
+          <div class="seg" id="sex">
+            <button type="button" data-v="female" class="on" data-i="female">Female</button>
+            <button type="button" data-v="male" data-i="male">Male</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="q">
+        <div class="qn">03</div>
+        <div class="qb">
+          <label data-i="q_bmi">Body mass index</label>
+          <p class="hint" data-i="h_bmi">Weight in kilos over height in metres squared</p>
+          <input type="range" id="bmi" min="15" max="55" step="0.5" value="27">
+          <output id="bmiOut">27.0</output>
+        </div>
+      </div>
+
+      <div class="q">
+        <div class="qn">04</div>
+        <div class="qb">
+          <label data-i="q_genhlth">How would you rate your health?</label>
+          <div class="seg wrap" id="genhlth">
+            <button type="button" data-v="1" data-i="gh1">Excellent</button>
+            <button type="button" data-v="2" data-i="gh2">Very good</button>
+            <button type="button" data-v="3" class="on" data-i="gh3">Good</button>
+            <button type="button" data-v="4" data-i="gh4">Fair</button>
+            <button type="button" data-v="5" data-i="gh5">Poor</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="q">
+        <div class="qn">05</div>
+        <div class="qb">
+          <label data-i="q_bp">Ever told you have high blood pressure?</label>
+          <div class="seg" id="highbp">
+            <button type="button" data-v="0" class="on" data-i="no">No</button>
+            <button type="button" data-v="1" data-i="yes">Yes</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="q">
+        <div class="qn">06</div>
+        <div class="qb">
+          <label data-i="q_chol">Ever told you have high cholesterol?</label>
+          <div class="seg" id="highchol">
+            <button type="button" data-v="0" class="on" data-i="no">No</button>
+            <button type="button" data-v="1" data-i="yes">Yes</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="q">
+        <div class="qn">07</div>
+        <div class="qb">
+          <label data-i="q_act">Any physical activity in the last 30 days?</label>
+          <div class="seg" id="physact">
+            <button type="button" data-v="1" class="on" data-i="yes">Yes</button>
+            <button type="button" data-v="0" data-i="no">No</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="q">
+        <div class="qn">08</div>
+        <div class="qb">
+          <label data-i="q_smoke">Smoked at least 100 cigarettes in your life?</label>
+          <div class="seg" id="smoker">
+            <button type="button" data-v="0" class="on" data-i="no">No</button>
+            <button type="button" data-v="1" data-i="yes">Yes</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="q">
+        <div class="qn">09</div>
+        <div class="qb">
+          <label data-i="q_walk">Serious difficulty walking or climbing stairs?</label>
+          <div class="seg" id="diffwalk">
+            <button type="button" data-v="0" class="on" data-i="no">No</button>
+            <button type="button" data-v="1" data-i="yes">Yes</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="q">
+        <div class="qn">10</div>
+        <div class="qb">
+          <label data-i="q_heart">Ever told you had a heart attack or heart disease?</label>
+          <div class="seg" id="heart">
+            <button type="button" data-v="0" class="on" data-i="no">No</button>
+            <button type="button" data-v="1" data-i="yes">Yes</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <aside class="rail">
+    <div class="panel">
+      <p class="cap" data-i="cap">Your score</p>
+      <div class="big" dir="ltr"><span id="risk">--</span><i>%</i></div>
+      <p class="bandline"><span id="band" class="band">&nbsp;</span></p>
+
+      <div class="ladder" id="ladder">
+        <div class="zones"><i></i><i></i><i></i></div>
+        <div class="needle" id="needle"></div>
+        <div class="ticks"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
+      </div>
+      <p class="note" data-i="note">One in seven adults in the survey has diabetes, so the middle of the ladder is already busy.</p>
+
+      <div class="why">
+        <p class="cap" data-i="whatmoves">What moves it</p>
+        <ul id="drivers"><li class="empty" data-i="nodrivers">Nothing you answered is pushing the score up.</li></ul>
+      </div>
+
+      <div class="facts">
+        <div><b id="fAuc">0.829</b><span data-i="fauc">ROC AUC on held-out adults</span></div>
+        <div><b id="fTop">34.7%</b><span data-i="ftop">of cases in the top tenth</span></div>
+        <div><b id="fLift">3.47x</b><span data-i="flift">lift over the base rate</span></div>
+      </div>
+    </div>
+    <p class="fine" data-i="fine">A survey model, not a diagnosis. It reads a pattern in 253,680 answers; it cannot see your blood.</p>
+  </aside>
+</main>
+
+<script src="/static/app.js?v=3"></script>
+</body>
+</html>
