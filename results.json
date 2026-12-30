@@ -1,0 +1,19 @@
+{
+  "rows": 253680,
+  "features": 21,
+  "positive_rate": 13.9,
+  "train_rows": 202944,
+  "test_rows": 50736,
+  "test_cases": 7069,
+  "roc_auc": 0.829,
+  "average_precision": 0.433,
+  "brier": 0.0967,
+  "logistic_roc_auc": 0.822,
+  "logistic_average_precision": 0.402,
+  "top10_flagged": 5073,
+  "top10_caught": 2455,
+  "top10_precision": 48.4,
+  "top10_of_all_cases": 34.7,
+  "lift": 3.47,
+  "base_rate": 13.9
+}
